@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPK Provider Internet - AHP & SAW</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">SPK Internet 🚀</div>
+    <ul class="nav-links">
+      <li><a href="#" class="nav-item active" onclick="showSection('dashboard')">Dashboard</a></li>
+      <li><a href="#" class="nav-item" onclick="showSection('data')">Data Alternatif</a></li>
+      <li><a href="#" class="nav-item" onclick="showSection('ahp')">Analisa Bobot (AHP)</a></li>
+      <li><a href="#" class="nav-item" onclick="showSection('saw')">Hasil Rekomendasi</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+
+    <section id="dashboard" class="content-section active">
+      <div class="card welcome-card">
+        <h1>Selamat Datang di Sistem Pendukung Keputusan</h1>
+        <p>Sistem ini membantu Anda memilih Provider Internet Rumah terbaik menggunakan kombinasi metode <strong>AHP (Analytic Hierarchy Process)</strong> untuk pembobotan kriteria dan <strong>SAW (Simple Additive Weighting)</strong> untuk perankingan alternatif.</p>
+        
+        <div class="steps-container">
+          <div class="step-item">
+            <i class="fas fa-database"></i>
+            <h3>1. Kelola Data</h3>
+            <p>Masukkan atau edit data provider internet yang tersedia.</p>
+          </div>
+          <div class="step-item">
+            <i class="fas fa-calculator"></i>
+            <h3>2. Hitung Bobot</h3>
+            <p>Gunakan Smart Assistant atau input manual AHP untuk prioritas.</p>
+          </div>
+          <div class="step-item">
+            <i class="fas fa-trophy"></i>
+            <h3>3. Lihat Hasil</h3>
+            <p>Dapatkan rekomendasi terbaik berdasarkan perhitungan matematis.</p>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-large" onclick="showSection('data')">Mulai Sekarang</button>
+      </div>
+    </section>
+
+    <section id="data" class="content-section">
+      <div class="header-section">
+        <h2>Data Provider Internet</h2>
+        <button class="btn btn-primary" onclick="addProviderRow()"><i class="fas fa-plus"></i> Tambah Provider</button>
+      </div>
+      
+      <div class="card">
+        <p class="info-text">Anda bisa mengubah nilai pada tabel di bawah ini. Data ini akan digunakan untuk perhitungan akhir.</p>
+        <div class="table-responsive">
+          <table id="provider-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Provider</th>
+                <th>Speed (Mbps)</th>
+                <th>Reliability (%)</th>
+                <th>Price (Rp)</th>
+                <th>CS (1-5)</th>
+                <th>Coverage (%)</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="ahp" class="content-section">
+      <h2>Perhitungan Bobot Kriteria (AHP)</h2>
+
+      <div class="card smart-assistant">
+        <div class="sa-header">
+          <h3><i class="fas fa-robot"></i> Smart Assistant</h3>
+          <p>Bingung mengisi angka? Biarkan sistem menentukan bobot berdasarkan profil Anda.</p>
+        </div>
+        <div class="sa-controls">
+          <div class="form-group">
+            <label>Aktivitas Utama</label>
+            <select id="smartActivity">
+              <option value="general">Umum (Seimbang)</option>
+              <option value="gamer">Gamer (Prioritas Stabil)</option>
+              <option value="streamer">Streamer (Prioritas Speed)</option>
+              <option value="budget">Hemat Biaya (Prioritas Harga)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Jumlah Pengguna</label>
+            <select id="smartUsers">
+              <option value="small">Sedikit (1-2 Orang)</option>
+              <option value="medium">Sedang (3-5 Orang)</option>
+              <option value="large">Banyak (> 5 Orang)</option>
+            </select>
+          </div>
+          <button onclick="applySmartProfile()" class="btn btn-accent">✨ Terapkan Otomatis</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Matriks Perbandingan Berpasangan</h3>
+        <p class="note">Ubah nilai di sel putih, sisi sebaliknya otomatis terisi (1/x).</p>
+        <div class="table-responsive">
+          <table id="ahp-table">
+            <thead>
+              <tr>
+                <th>Kriteria</th>
+                <th>Speed</th>
+                <th>Reliability</th>
+                <th>Price</th>
+                <th>CS</th>
+                <th>Coverage</th>
+              </tr>
+            </thead>
+            <tbody>
+              </tbody>
+          </table>
+        </div>
+        <div class="action-buttons">
+          <button class="btn btn-success" onclick="computeAhp()">🔄 Proses AHP & Update Bobot</button>
+          <button class="btn btn-danger" onclick="resetAhpMatrix()">Reset Default</button>
+        </div>
+        <div id="ahp-result" class="result-box"></div>
+      </div>
+
+      <div class="card">
+        <h3>Bobot Kriteria Terkini (Input ke SAW)</h3>
+        <div class="table-responsive">
+          <table id="criteria-table">
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Kriteria</th>
+                <th>Tipe</th>
+                <th>Bobot (AHP)</th>
+              </tr>
+            </thead>
+            <tbody>
+              </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="saw" class="content-section">
+      <div class="header-section">
+        <h2>Hasil Rekomendasi & Perankingan</h2>
+        <button class="btn btn-primary btn-large" onclick="runSaw()">🚀 Hitung SAW & Ranking</button>
+      </div>
+
+      <div id="top3-container" class="top3-container" style="display: none;">
+        </div>
+
+      <div id="saw-results" class="card" style="display:none;">
+        </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
